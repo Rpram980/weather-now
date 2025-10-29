@@ -1,0 +1,292 @@
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --danger: #ef4444;
+  --radius: 12px;
+  --max-width: 760px;
+  --shadow: 0 6px 20px rgba(20,20,50,0.06);
+}
+
+/* ---------- Dynamic Backgrounds ---------- */
+
+/* base body setup */
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  transition: background 800ms ease, background-color 800ms ease;
+  background: linear-gradient(180deg, #d7e8ff 0%, #f0f7ff 80%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* overlay to blur and soften */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  transition: background-color 800ms ease, opacity 800ms ease;
+  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* app container stays above overlay */
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Weather-based backgrounds ---------- */
+
+/* Sunny / Partly */
+body[data-weather="sunny"],
+body[data-weather="partly"] {
+  background-image: url("/background-sunny.jpg");
+  background-color: #ffefb6;
+}
+body[data-weather="sunny"]::before,
+body[data-weather="partly"]::before {
+  background-color: rgba(255, 245, 210, 0.28);
+}
+
+/* Rainy */
+body[data-weather^="rain"] {
+  background-image: url("/background-rain.jpg");
+  background-color: #a6bad6;
+}
+body[data-weather^="rain"]::before {
+  background-color: rgba(10, 20, 30, 0.1);
+}
+
+/* Thunderstorm */
+body[data-weather^="thunder"] {
+  background-image: url("/background-thunder.jpg");
+  background-color: #1a2430;
+}
+body[data-weather^="thunder"]::before {
+  background-color: rgba(5, 8, 12, 0.4);
+}
+
+/* Cloudy / Overcast */
+body[data-weather="cloudy"] {
+  background-image: url("/background-cloudy.jpg");
+  background-color: #cfd8e3;
+}
+body[data-weather="cloudy"]::before {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Night / Clear Night */
+body[data-weather$="-night"],
+body[data-weather="clear-night"],
+body[data-weather="partly-night"],
+body[data-weather="snow-night"],
+body[data-weather="unknown-night"] {
+  background-image: url("/background-night.jpg");
+  background-color: #0f2133;
+}
+body[data-weather$="-night"]::before {
+  background-color: rgba(2, 8, 18, 0.45);
+}
+
+/* General background behavior */
+body[data-weather] {
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* gentle hover shift (optional aesthetic) */
+body[data-weather]:hover {
+  background-position: calc(50% + 1%) calc(50% - 1%);
+}
+
+/* ---------- Card & UI Styles ---------- */
+
+.app {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+/* Search bar */
+.search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.search input[type="search"] {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 15px;
+  outline: none;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.search input[type="search"]:focus {
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+.btn {
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--accent), #1e40af);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.14);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Loading / Error states */
+.status {
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+}
+.status.error {
+  border-left: 4px solid var(--danger);
+  color: var(--danger);
+}
+.hint {
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Weather card */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.place h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.country {
+  color: var(--muted);
+  font-size: 13px;
+}
+.icon-large {
+  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.02));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 -6px 18px rgba(0, 0, 0, 0.02);
+}
+.emoji {
+  font-size: 30px;
+}
+
+.main-stat {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.temp {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+.desc {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.detail {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.00));
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.detail .k {
+  font-size: 12px;
+  color: var(--muted);
+}
+.detail .v {
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 18px;
+  text-align: center;
+  color: #000; /* black text */
+  font-size: 13px;
+  font-weight: 600; /* optional, makes it look a bit sharper */
+}
+.footer .heart {
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (min-width: 720px) {
+  .card {
+    padding: 22px;
+  }
+  .main {
+    gap: 22px;
+  }
+}
